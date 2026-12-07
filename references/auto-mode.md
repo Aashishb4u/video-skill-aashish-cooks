@@ -35,6 +35,8 @@ Fill every text option from the speaker's own words and topic. Leave nothing gen
   - a `riser` only before a reveal that has no shock/reveal sound of its own;
   - meme sounds on their moments (table in `plan-format.md`: punch, are-bapre, ayeee, quack, oof, caw, funny-reveal, yooo, meme-sting), up to 4 per reel, client reels included. Aim to use the whole pack across reels, not the same two every time.
   Do not stack: one moment sound per line.
+  - a moment the pack has no sound for (a door, a camera shutter, glass, a crowd gasp): follow `sfx-workflow.md` (Openverse with a licence check, or `earshot make`) and listen before you add it. Never stand in a wrong sound.
+  - after the render, check sync with `earshot timeline <cooked>.mp4 --cues <cooked>.cues.json` and run `openverse.py credits` (see `sfx-workflow.md`).
 
 ## 3c. Screen effects
 - Pick 2–4 beats for a screen effect from the table at the end of `screen-effects.md` (the reel's one big word, a list of steps, "look at this", growth numbers, the CTA).

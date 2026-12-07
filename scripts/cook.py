@@ -243,6 +243,12 @@ def main():
             if sounds:
                 print(f'Mixing {len(sounds)} sound effects...', flush=True)
                 for o in sounds: print(f'  {o["at"]:6.2f}s  {o["name"]}' + (f' ({o["dur"]:.1f}s)' if o.get('dur') else ''))
+                # cue sheet for checking sync by ear (earshot timeline OUT --cues OUT.cues.json) and for credits;
+                # t is when the sound's hit lands (start + its peak), id is the sound's name in sfx.json
+                ev = [{'t': round(o['at'] + float(o['s'].get('peak') or 0 if o.get('manual') else 0), 3), 'kind': o['s']['role'], 'id': o['name']}
+                      for o in sounds if o['s']['role'] not in SFX.BEDS]
+                ev += [{'t': round(o['at'], 3), 'kind': o['s']['role'], 'id': o['name'], 'dur': o.get('dur')} for o in sounds if o['s']['role'] in SFX.BEDS]
+                out.with_suffix('.cues.json').write_text(json.dumps({'fps': fps, 'events': sorted(ev, key=lambda e: e['t'])}, indent=1))
                 audio = tmp / 'mix.m4a'
                 SFX.mix(video, sounds, dur, audio, plan, has_voice=has_audio, voice=voice)
         if voice and not audio:  # clean voice, no sound effects: level it on its own

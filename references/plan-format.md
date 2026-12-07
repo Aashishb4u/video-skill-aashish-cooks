@@ -109,6 +109,8 @@ Meme hits are cleared for every reel, client reels included, up to `sfx.meme_max
 
 Screen effects add their own: `pop` (tiles, widgets), `woosh` (camera moves, word drops), `punch` on `reject-stamp` and `red-collage` slams, `error` on the `uninstall` glitch.
 
+New sounds from Openverse or earshot are added to `sfx/sfx.json` (in `sfx/openverse/` or `sfx/earshot/`) and used by name like any other: `{"fx": "sfx", "name": "ov-door", "at": 6.2}`. A sound with `peak` set lands its peak on `at`. How to find, license, time and check them: `sfx-workflow.md`.
+
 Rules the mixer keeps: one-shots at least 0.18 s apart, a riser is dropped if it would run into a shock or reveal sound, the voice is never lowered or covered, the final mix is levelled to −14 LUFS.
 
 ## Figures
